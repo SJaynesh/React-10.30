@@ -1,4 +1,49 @@
+import { useState } from "react";
+
 export default function AddProductPage() {
+
+    const [product, setProduct] = useState({
+        id: Math.floor(10000 + Math.random() * 99999),
+        p_name: "",
+        p_category: "",
+        p_price: "",
+        p_stock: 0,
+        p_tags: [],
+        p_image: "",
+        p_description: "",
+    });
+
+    function addProduct(event: any) {
+        event.preventDefault();
+
+        alert("Product added successfully..");
+
+        console.log(product);
+
+    }
+
+    const setOnChange = (event: any) => {
+
+        const name = event.target.name; // p_stock
+        let value = event.target.value; // "beds"
+
+        if (name === "p_stock") {
+            value = Number(value);
+        }
+
+        if (name !== "p_tags") {
+            setProduct(state => ({ ...state, [name]: value }));
+        } else {
+            const checked = event.target.checked
+            setProduct(state => ({
+                ...state,
+                [name]: checked
+                    ? [...state.p_tags, value]
+                    : state.p_tags.filter(tag => tag !== value)
+            }));
+        }
+    }
+
     return (
         <div className="mx-auto max-w-3xl">
             {/* Page Header */}
@@ -13,7 +58,7 @@ export default function AddProductPage() {
 
             {/* Form Card */}
             <form
-                action=""
+                onSubmit={addProduct}
                 className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
             >
                 {/* Product Name */}
@@ -28,6 +73,7 @@ export default function AddProductPage() {
                         id="p_name"
                         type="text"
                         name="p_name"
+                        onChange={setOnChange}
                         placeholder="Enter product name"
                         className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />
@@ -44,8 +90,8 @@ export default function AddProductPage() {
                             Product Category
                         </label>
                         <select
-                            id="p_category"
                             name="p_category"
+                            onChange={setOnChange}
                             className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         >
                             <option value="">Select</option>
@@ -75,6 +121,7 @@ export default function AddProductPage() {
                                 id="p_price"
                                 type="number"
                                 name="p_price"
+                                onChange={setOnChange}
                                 placeholder="0.00"
                                 className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-7 pr-3.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             />
@@ -91,12 +138,13 @@ export default function AddProductPage() {
                         {[5, 10, 15, 20, 25].map((n) => (
                             <label
                                 key={n}
-                                className="group flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 has-[:checked]:text-blue-700"
+                                className="group flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 has-checked:border-blue-500 has-checked:bg-blue-50 has-checked:text-blue-700"
                             >
                                 <input
                                     type="radio"
                                     name="p_stock"
                                     value={n}
+                                    onChange={setOnChange}
                                     className="h-4 w-4 border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20"
                                 />
                                 {n}
@@ -122,6 +170,8 @@ export default function AddProductPage() {
                             "furniture",
                             "beds",
                             "sofa",
+                            "Phone",
+                            "TV",
                             "clothes",
                             "fruits",
                             "vegetables",
@@ -130,12 +180,13 @@ export default function AddProductPage() {
                         ].map((tag) => (
                             <label
                                 key={tag}
-                                className="flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 has-[:checked]:text-blue-700"
+                                className="flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 has-checked:border-blue-500 has-checked:bg-blue-50 has-checked:text-blue-700"
                             >
                                 <input
                                     type="checkbox"
                                     name="p_tags"
                                     value={tag}
+                                    onChange={setOnChange}
                                     className="h-3.5 w-3.5 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20"
                                 />
                                 {tag}
@@ -156,6 +207,7 @@ export default function AddProductPage() {
                         id="p_image"
                         type="text"
                         name="p_image"
+                        onChange={setOnChange}
                         placeholder="Enter product image URL"
                         className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />
@@ -173,6 +225,7 @@ export default function AddProductPage() {
                         id="p_description"
                         name="p_description"
                         rows={4}
+                        onChange={setOnChange}
                         placeholder="Describe your product..."
                         className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />

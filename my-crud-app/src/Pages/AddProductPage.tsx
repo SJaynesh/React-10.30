@@ -13,12 +13,60 @@ export default function AddProductPage() {
         p_description: "",
     });
 
+    const [errorMsg, setErrorMsg] = useState<any>({});
+
+
+    const validation = () => {
+        let error: any = {};
+
+        if (!product.p_name) {
+            error.p_name = "product name is required"
+        }
+
+        if (!product.p_category) {
+            error.p_category = "product category is required"
+        }
+
+        if (!product.p_price) {
+            error.p_price = "product price is required"
+        }
+
+        if (product.p_stock === 0) {
+            error.p_stock = "product stock is required"
+        }
+
+        if (product.p_tags.length === 0) {
+            error.p_tags = "product tags is required"
+        }
+
+        if (!product.p_image) {
+            error.p_image = "product image is required"
+        }
+
+        if (!product.p_description) {
+            error.p_description = "product description is required"
+        }
+
+        setErrorMsg(error);
+
+        return Object.keys(error).length;
+        // ["p_name", "p_category"] 7
+    }
+
     function addProduct(event: any) {
         event.preventDefault();
 
-        alert("Product added successfully..");
+        if (validation() !== 0) {
+            return;
+        }
 
-        console.log(product);
+        // add logic
+
+        let allProduct = JSON.parse(localStorage.getItem("allProduct") || "[]");
+
+        allProduct.push(product)
+
+        localStorage.setItem("allProduct", JSON.stringify(allProduct));
 
     }
 
@@ -75,8 +123,9 @@ export default function AddProductPage() {
                         name="p_name"
                         onChange={setOnChange}
                         placeholder="Enter product name"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        className={`w-full rounded-lg border ${errorMsg.p_name ? "border-red-500 focus:border-red-500" : "border-slate-300 focus:border-blue-500"} bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition  focus:outline-none `}
                     />
+                    <span className="text-red-500">{errorMsg.p_name}</span>
                 </div>
 
                 {/* Category + Price (2-col on sm+) */}
@@ -103,6 +152,7 @@ export default function AddProductPage() {
                             <option>Furniture</option>
                             <option>Groceries</option>
                         </select>
+                        <span className="text-red-500">{errorMsg.p_category}</span>
                     </div>
 
                     {/* Product Price */}
@@ -125,6 +175,7 @@ export default function AddProductPage() {
                                 placeholder="0.00"
                                 className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-7 pr-3.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             />
+                            <span className="text-red-500">{errorMsg.p_price}</span>
                         </div>
                     </div>
                 </div>
@@ -150,7 +201,10 @@ export default function AddProductPage() {
                                 {n}
                             </label>
                         ))}
+
+
                     </div>
+                    <span className="text-red-500">{errorMsg.p_stock}</span>
                 </div>
 
                 {/* Product Tags */}
@@ -193,6 +247,7 @@ export default function AddProductPage() {
                             </label>
                         ))}
                     </div>
+                    <span className="text-red-500">{errorMsg.p_tags}</span>
                 </div>
 
                 {/* Product Image */}
@@ -211,6 +266,7 @@ export default function AddProductPage() {
                         placeholder="Enter product image URL"
                         className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />
+                    <span className="text-red-500">{errorMsg.p_image}</span>
                 </div>
 
                 {/* Product Description */}
@@ -229,6 +285,7 @@ export default function AddProductPage() {
                         placeholder="Describe your product..."
                         className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />
+                    <span className="text-red-500">{errorMsg.p_description}</span>
                 </div>
 
                 {/* Actions */}

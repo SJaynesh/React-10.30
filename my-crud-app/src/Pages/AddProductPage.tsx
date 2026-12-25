@@ -1,8 +1,21 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
+
+export interface productType {
+    id: number,
+    p_name: string,
+    p_category: string,
+    p_price: string,
+    p_stock: number,
+    p_tags: string[],
+    p_image: string,
+    p_description: string,
+}
 
 export default function AddProductPage() {
 
-    const [product, setProduct] = useState({
+
+    const [product, setProduct] = useState<productType>({
         id: Math.floor(10000 + Math.random() * 99999),
         p_name: "",
         p_category: "",
@@ -64,9 +77,26 @@ export default function AddProductPage() {
 
         let allProduct = JSON.parse(localStorage.getItem("allProduct") || "[]");
 
-        allProduct.push(product)
+        // let allProduct = JSON.parse("[]");
 
-        localStorage.setItem("allProduct", JSON.stringify(allProduct));
+        allProduct.push(product) // [{iphone 18}]
+
+        localStorage.setItem("allProduct", JSON.stringify(allProduct)); // "[{iphone 18}]"
+
+        toast.success(`${product.p_name} added successfully`);
+
+        setProduct(
+            {
+                id: Math.floor(10000 + Math.random() * 99999),
+                p_name: "",
+                p_category: "",
+                p_price: "",
+                p_stock: 0,
+                p_tags: [],
+                p_image: "",
+                p_description: "",
+            }
+        );
 
     }
 
@@ -92,6 +122,8 @@ export default function AddProductPage() {
         }
     }
 
+
+
     return (
         <div className="mx-auto max-w-3xl">
             {/* Page Header */}
@@ -103,6 +135,7 @@ export default function AddProductPage() {
                     Fill in the details below to add a new product to your catalog.
                 </p>
             </div>
+
 
             {/* Form Card */}
             <form
@@ -121,6 +154,7 @@ export default function AddProductPage() {
                         id="p_name"
                         type="text"
                         name="p_name"
+                        value={product.p_name}
                         onChange={setOnChange}
                         placeholder="Enter product name"
                         className={`w-full rounded-lg border ${errorMsg.p_name ? "border-red-500 focus:border-red-500" : "border-slate-300 focus:border-blue-500"} bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition  focus:outline-none `}
@@ -141,6 +175,7 @@ export default function AddProductPage() {
                         <select
                             name="p_category"
                             onChange={setOnChange}
+                            value={product.p_category}
                             className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         >
                             <option value="">Select</option>
@@ -171,6 +206,7 @@ export default function AddProductPage() {
                                 id="p_price"
                                 type="number"
                                 name="p_price"
+                                value={product.p_price}
                                 onChange={setOnChange}
                                 placeholder="0.00"
                                 className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-7 pr-3.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
@@ -195,6 +231,7 @@ export default function AddProductPage() {
                                     type="radio"
                                     name="p_stock"
                                     value={n}
+                                    checked={product.p_stock === n}
                                     onChange={setOnChange}
                                     className="h-4 w-4 border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20"
                                 />
@@ -240,6 +277,7 @@ export default function AddProductPage() {
                                     type="checkbox"
                                     name="p_tags"
                                     value={tag}
+                                    checked={product.p_tags.includes(tag)}
                                     onChange={setOnChange}
                                     className="h-3.5 w-3.5 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20"
                                 />
@@ -263,6 +301,7 @@ export default function AddProductPage() {
                         type="text"
                         name="p_image"
                         onChange={setOnChange}
+                        value={product.p_image}
                         placeholder="Enter product image URL"
                         className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />
@@ -282,6 +321,7 @@ export default function AddProductPage() {
                         name="p_description"
                         rows={4}
                         onChange={setOnChange}
+                        value={product.p_description}
                         placeholder="Describe your product..."
                         className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />

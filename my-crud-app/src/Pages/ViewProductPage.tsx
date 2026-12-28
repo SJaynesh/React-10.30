@@ -1,12 +1,27 @@
 import { useState } from "react";
 import type { productType } from "./AddProductPage";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 
 export default function ViewProductPage() {
 
     const [allProducts, setAllProduct] = useState<productType[]>(JSON.parse(localStorage.getItem("allProduct") || "[]"));
 
-    console.log(allProducts);
+    const navigate = useNavigate();
 
+    const deleteProduct = (id: number) => {
+
+        const updatedProducts = allProducts.filter((product) => product.id !== id);
+
+        // 49517 !== 95274 
+        // updatedProducts = [{iphone} , {tomato}, {pencil}]
+
+        setAllProduct(updatedProducts);
+
+        localStorage.setItem("allProduct", JSON.stringify(updatedProducts));
+
+        toast.success(`Product deleted successfully..`);
+    }
 
     return (
         <div className="mx-auto max-w-7xl">
@@ -124,6 +139,9 @@ export default function ViewProductPage() {
                                             <button
                                                 type="button"
                                                 title="Edit"
+                                                onClick={() => {
+                                                    navigate(`/edit-product/${product.id}`);
+                                                }}
                                                 aria-label="Edit"
                                                 className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                                             >
@@ -133,6 +151,7 @@ export default function ViewProductPage() {
                                             </button>
                                             <button
                                                 type="button"
+                                                onClick={() => deleteProduct(product.id)}
                                                 title="Delete"
                                                 aria-label="Delete"
                                                 className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-red-200 bg-white text-red-600 shadow-sm transition hover:border-red-300 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500/20"

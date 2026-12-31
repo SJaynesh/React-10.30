@@ -14,8 +14,10 @@ interface BookType {
 
 export default function AddBookPage() {
 
+
+
     const [book, setBook] = useState<BookType>({
-        id: 0,
+        id: Math.floor(10000 + Math.random() * 9999),
         book_title: "",
         book_isbn_number: "",
         book_author: "",
@@ -26,8 +28,67 @@ export default function AddBookPage() {
         book_description: ""
     });
 
+    const [errorMSG, setErrorMSG] = useState<any>({});
+
+    const onHandleValidation = () => {
+        let error: any = {};
+
+        if (!book.book_title) {
+            error.book_title = "Book Title required"
+        }
+
+        if (!book.book_isbn_number) {
+            error.book_isbn_number = "Book ISBN Number required"
+        }
+
+        if (!book.book_author) {
+            error.book_author = "Book Author required"
+        }
+
+        if (!book.book_price) {
+            error.book_price = "Book Price required"
+        }
+
+        if (!book.book_publish_date) {
+            error.book_publish_date = "Book publish date required"
+        }
+
+        if (!book.book_category) {
+            error.book_category = "Book Category required"
+        }
+
+        if (!book.book_image) {
+            error.book_image = "Book Image required"
+        }
+
+        if (!book.book_description) {
+            error.book_description = "Book Description required"
+        }
+
+
+        setErrorMSG(error);
+
+        return Object.keys(error).length;
+    }
+
     const onHandleSubmit = (event: any) => {
         event.preventDefault();
+
+        if (onHandleValidation() !== 0) {
+            return;
+        }
+
+        // add book in json sever
+        console.log(book);
+
+    }
+
+    const onHandleChange = (event: any) => {
+
+        const value = event.target.value;
+        const name = event.target.name;
+
+        setBook(state => ({ ...state, [name]: value }));
     }
 
 
@@ -63,9 +124,11 @@ export default function AddBookPage() {
                                 type="text"
                                 id="book_title"
                                 name="book_title"
+                                onChange={onHandleChange}
                                 placeholder="Enter book title"
-                                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                className={`w-full rounded-xl border ${errorMSG.book_title ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
                             />
+                            {errorMSG.book_title && <span className="text-red-500">{errorMSG.book_title}</span>}
                         </div>
 
                         {/* ISBN */}
@@ -77,9 +140,11 @@ export default function AddBookPage() {
                                 type="text"
                                 id="book_isbn_number"
                                 name="book_isbn_number"
+                                onChange={onHandleChange}
                                 placeholder="Enter book ISBN number"
-                                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                className={`w-full rounded-xl border ${errorMSG.book_isbn_number ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
                             />
+                            {errorMSG.book_isbn_number && <span className="text-red-500">{errorMSG.book_isbn_number}</span>}
                         </div>
 
                         {/* Author */}
@@ -91,9 +156,11 @@ export default function AddBookPage() {
                                 type="text"
                                 id="book_author"
                                 name="book_author"
+                                onChange={onHandleChange}
                                 placeholder="Enter book author"
-                                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                className={`w-full rounded-xl border ${errorMSG.book_author ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
                             />
+                            {errorMSG.book_author && <span className="text-red-500">{errorMSG.book_author}</span>}
                         </div>
 
                         {/* Price */}
@@ -105,9 +172,11 @@ export default function AddBookPage() {
                                 type="number"
                                 id="book_price"
                                 name="book_price"
+                                onChange={onHandleChange}
                                 placeholder="Enter book price"
-                                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                className={`w-full rounded-xl border ${errorMSG.book_price ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
                             />
+                            {errorMSG.book_price && <span className="text-red-500">{errorMSG.book_price}</span>}
                         </div>
 
                         {/* Publish Date */}
@@ -119,8 +188,10 @@ export default function AddBookPage() {
                                 type="date"
                                 id="book_publish_date"
                                 name="book_publish_date"
-                                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                onChange={onHandleChange}
+                                className={`w-full rounded-xl border ${errorMSG.book_publish_date ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition  focus:bg-white focus:ring-4 `}
                             />
+                            {errorMSG.book_publish_date && <span className="text-red-500">{errorMSG.book_publish_date}</span>}
                         </div>
 
                         {/* Category */}
@@ -131,7 +202,8 @@ export default function AddBookPage() {
                             <select
                                 id="book_category"
                                 name="book_category"
-                                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                onChange={onHandleChange}
+                                className={`w-full rounded-xl border ${errorMSG.book_category ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition  focus:bg-white focus:ring-4 `}
                             >
                                 <option value="">Select Category</option>
                                 <option value="Biography">Biography</option>
@@ -141,6 +213,7 @@ export default function AddBookPage() {
                                 <option value="Science">Science</option>
                                 <option value="Arts">Arts</option>
                             </select>
+                            {errorMSG.book_category && <span className="text-red-500">{errorMSG.book_category}</span>}
                         </div>
 
                         {/* Image URL */}
@@ -152,9 +225,11 @@ export default function AddBookPage() {
                                 type="text"
                                 id="book_image"
                                 name="book_image"
+                                onChange={onHandleChange}
                                 placeholder="https://example.com/book-image.jpg"
-                                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                className={`w-full rounded-xl border ${errorMSG.book_title ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
                             />
+                            {errorMSG.book_image && <span className="text-red-500">{errorMSG.book_image}</span>}
                             <p className="mt-2 text-xs text-gray-400">
                                 Provide a valid image URL for the book cover.
                             </p>
@@ -168,10 +243,12 @@ export default function AddBookPage() {
                             <textarea
                                 id="book_description"
                                 name="book_description"
+                                onChange={onHandleChange}
                                 rows={5}
                                 placeholder="Write a short description about this book..."
-                                className="w-full resize-none rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                                className={`w-full rounded-xl border ${errorMSG.book_description ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
                             />
+                            {errorMSG.book_description && <span className="text-red-500">{errorMSG.book_description}</span>}
                         </div>
 
                     </div>

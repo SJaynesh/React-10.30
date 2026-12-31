@@ -1,0 +1,38 @@
+{
+    "allUsers": [
+        {
+            "id": 101,
+            "name": "Raj",
+            "age": 21,
+            "isMarried": false,
+            "height": 5.6,
+            "hobby": [
+                "Reading",
+                "Playing"
+            ]
+        },
+        {
+            "id": 102,
+            "name": "Om",
+            "age": 20,
+            "isMarried": true,
+            "height": 6.2,
+            "hobby": [
+                "Sleeping",
+                "Eating"
+            ]
+        },
+        {
+            "id": 103,
+            "name": "Rajvi",
+            "age": 22,
+            "isMarried": false,
+            "height": 5.2,
+            "hobby": [
+                "Reading",
+                "Eating"
+            ]
+        }
+    ],
+    "allBooks": []
+}

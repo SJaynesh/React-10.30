@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 interface BookType {
     id: number,
@@ -71,7 +72,7 @@ export default function AddBookPage() {
         return Object.keys(error).length;
     }
 
-    const onHandleSubmit = (event: any) => {
+    const onHandleSubmit = async (event: any) => {
         event.preventDefault();
 
         if (onHandleValidation() !== 0) {
@@ -80,6 +81,49 @@ export default function AddBookPage() {
 
         // add book in json sever
         console.log(book);
+
+        try {
+            const res = await fetch("http://localhost:8000/allBooks", {
+                method: "POST",
+                body: JSON.stringify(book),
+            });
+
+            const data = await res.json();
+
+            if (data) {
+                toast.success("Book added successfully");
+                setBook({
+                    id: Math.floor(10000 + Math.random() * 9999),
+                    book_title: "",
+                    book_isbn_number: "",
+                    book_author: "",
+                    book_price: "",
+                    book_publish_date: "",
+                    book_category: "",
+                    book_image: "",
+                    book_description: ""
+                });
+            }
+        } catch (err) {
+            console.log("API Failed : ", err);
+        }
+
+
+        // fetch("http://localhost:8000/allUsers").then(
+        //     (res) => {
+        //         console.log(res)
+
+        //         res.json().then((data) => {
+        //             console.log("Users : ", data);
+        //         }).catch((error) => {
+        //             console.error(error)
+        //         })
+        //     }
+        // ).catch(
+        //     (error) => {
+        //         console.error(error)
+        //     }
+        // );
 
     }
 
@@ -124,6 +168,7 @@ export default function AddBookPage() {
                                 type="text"
                                 id="book_title"
                                 name="book_title"
+                                value={book.book_title}
                                 onChange={onHandleChange}
                                 placeholder="Enter book title"
                                 className={`w-full rounded-xl border ${errorMSG.book_title ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
@@ -140,6 +185,7 @@ export default function AddBookPage() {
                                 type="text"
                                 id="book_isbn_number"
                                 name="book_isbn_number"
+                                value={book.book_isbn_number}
                                 onChange={onHandleChange}
                                 placeholder="Enter book ISBN number"
                                 className={`w-full rounded-xl border ${errorMSG.book_isbn_number ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
@@ -157,6 +203,7 @@ export default function AddBookPage() {
                                 id="book_author"
                                 name="book_author"
                                 onChange={onHandleChange}
+                                value={book.book_author}
                                 placeholder="Enter book author"
                                 className={`w-full rounded-xl border ${errorMSG.book_author ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
                             />
@@ -172,6 +219,7 @@ export default function AddBookPage() {
                                 type="number"
                                 id="book_price"
                                 name="book_price"
+                                value={book.book_price}
                                 onChange={onHandleChange}
                                 placeholder="Enter book price"
                                 className={`w-full rounded-xl border ${errorMSG.book_price ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
@@ -188,6 +236,7 @@ export default function AddBookPage() {
                                 type="date"
                                 id="book_publish_date"
                                 name="book_publish_date"
+                                value={book.book_publish_date}
                                 onChange={onHandleChange}
                                 className={`w-full rounded-xl border ${errorMSG.book_publish_date ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition  focus:bg-white focus:ring-4 `}
                             />
@@ -202,6 +251,7 @@ export default function AddBookPage() {
                             <select
                                 id="book_category"
                                 name="book_category"
+                                value={book.book_category}
                                 onChange={onHandleChange}
                                 className={`w-full rounded-xl border ${errorMSG.book_category ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition  focus:bg-white focus:ring-4 `}
                             >
@@ -225,6 +275,7 @@ export default function AddBookPage() {
                                 type="text"
                                 id="book_image"
                                 name="book_image"
+                                value={book.book_image}
                                 onChange={onHandleChange}
                                 placeholder="https://example.com/book-image.jpg"
                                 className={`w-full rounded-xl border ${errorMSG.book_title ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-300 focus:border-indigo-500 focus:ring-indigo-100"} bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400  focus:bg-white focus:ring-4 `}
@@ -243,6 +294,7 @@ export default function AddBookPage() {
                             <textarea
                                 id="book_description"
                                 name="book_description"
+                                value={book.book_description}
                                 onChange={onHandleChange}
                                 rows={5}
                                 placeholder="Write a short description about this book..."

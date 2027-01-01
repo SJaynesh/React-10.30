@@ -1,38 +1,27 @@
 {
-    "allUsers": [
+    "allBooks": [
         {
-            "id": 101,
-            "name": "Raj",
-            "age": 21,
-            "isMarried": false,
-            "height": 5.6,
-            "hobby": [
-                "Reading",
-                "Playing"
-            ]
+            "id": "AcuYnxL0ZWg",
+            "book_title": "aganpankh",
+            "book_isbn_number": "APJ150Q96",
+            "book_author": "Dr. APJ Abdul Kalam",
+            "book_price": "512",
+            "book_publish_date": "2027-01-01",
+            "book_category": "Biography",
+            "book_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlLUXJSqjFILcrQKsnLp9xG2F4UbMLt8scs9rY_-455g&s=10",
+            "book_description": "Aganpankh (અગનપંખ) is the Gujarati translation of Wings of Fire, the autobiography of former Indian President and aerospace scientist A. P. J. Abdul Kalam (co-written with Arun Tiwari)"
         },
         {
-            "id": 102,
-            "name": "Om",
-            "age": 20,
-            "isMarried": true,
-            "height": 6.2,
-            "hobby": [
-                "Sleeping",
-                "Eating"
-            ]
-        },
-        {
-            "id": 103,
-            "name": "Rajvi",
-            "age": 22,
-            "isMarried": false,
-            "height": 5.2,
-            "hobby": [
-                "Reading",
-                "Eating"
-            ]
+            "id": "Q2kpemldDJM",
+            "book_title": "Power Of Habbits",
+            "book_isbn_number": "CHA4521AH",
+            "book_author": "Charles Duhigg",
+            "book_price": "1200",
+            "book_publish_date": "2027-01-02",
+            "book_category": "Personal Development",
+            "book_image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7KL3J9jAQ0jnTb9gJCWupzM5AGExsWdXPSSkDRZwxsg&s=10",
+            "book_description": "The Power of Habit: Why We Do What We Do in Life and Business is a 2012 nonfiction book by journalist Charles Duhigg that explains how habits form in the brain and how individuals, companies, and movements use them to drive change"
         }
     ],
-    "allBooks": []
+    "$schema": "./node_modules/json-server/schema.json"
 }
